@@ -1,4 +1,4 @@
-# 🚀 Full Stack Dockerized Environment: Node.js + MongoDB
+# 🚀 Full Stack Dockerized Environment: Node.js + MongoDB (proyecto)
 
 Este proyecto documenta la configuración de un entorno de desarrollo profesional utilizando contenedores, diseñado para ser persistente y portable entre sistemas operativos (Migración exitosa de Windows 10 a Windows 11).
 
