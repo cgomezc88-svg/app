@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  chanchito: # Este es el nombre de tu servicio de Node.js
+    build: . # Indica que debe construir la imagen usando el Dockerfile de esta carpeta
+    command: npm run dev # Comando para iniciar la aplicación en modo desarrollo, se ignora el CMD del Dockerfile
+    ports:
+      - "3000:3000" # Mapeo de puertos [Host:Contenedor]
+    links:
+      - monguito # Enlaza la app con el contenedor de la base de datos
+    volumes:
+      - ./:/home/app # Monta el directorio actual en el contenedor para desarrollo <-- bind-mount
+      - /home/app/node_modules # Volumen anonimo evita que los node_modules del host sobrescriban los del contenedor
+    environment:
+      - NODE_ENV=development
+
+
+  monguito: # Este es el servicio de MongoDB
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASS}
+    volumes:
+      - mongo-data:/data/db # Persistencia de datos (cambiamos de un Volumen nombrado a un bind-mount para desarrollo)
+      # - ./mis_datos_mongo:/data/db # Bind-mount solo funciona en Linux/Mac, en Windows puede generar problemas de permisos, por eso se recomienda usar un volumen nombrado o configurar adecuadamente los permisos del host
+
+volumes:
+  mongo-data: # Definición del volumen nombrado

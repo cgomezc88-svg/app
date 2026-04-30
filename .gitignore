@@ -1,0 +1,8 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos
+.env
+
+# Respaldos de bases de datos
+mi_respaldo_local/
